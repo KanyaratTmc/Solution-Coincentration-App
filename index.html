@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Colorimeter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+        <h2>ระบบวัดความเข้มข้นสารละลาย</h2>
+        
+        <div class="input-group">
+            <label>เลือกสารละลาย:</label>
+            <select id="chemicalType">
+                <option value="MB">Methylene Blue (วัดค่า R/Hue)</option>
+                <option value="RhB">Rhodamine B (วัดค่า G/Hue)</option>
+            </select>
+        </div>
+
+        <div class="camera-section">
+            <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+            <button class="btn-primary" onclick="document.getElementById('cameraInput').click()">📷 ถ่ายภาพสารละลาย</button>
+        </div>
+
+        <canvas id="imageCanvas"></canvas>
+        <div id="resultArea" class="hidden">
+            <h3>ผลการวิเคราะห์</h3>
+            <p>ค่าสีดิบ (Raw): <span id="rawColor">...</span></p>
+            <p>ความเข้มข้น: <span id="concentration">...</span> ppm</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // ลงทะเบียน Service Worker สำหรับ PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>
