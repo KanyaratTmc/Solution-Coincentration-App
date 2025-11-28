@@ -3,38 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Colorimeter</title>
+    <title>Smart Colorimeter PWA</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="container">
-        <h2>ระบบวัดความเข้มข้นสารละลาย</h2>
-        
-        <div class="input-group">
-            <label>เลือกสารละลาย:</label>
-            <select id="chemicalType">
-                <option value="MB">Methylene Blue (วัดค่า R/Hue)</option>
-                <option value="RhB">Rhodamine B (วัดค่า G/Hue)</option>
-            </select>
+        <header>
+            <h1>🔬 Smart Colorimeter</h1>
+            <p>ระบบวิเคราะห์ความเข้มข้นสารละลาย</p>
+        </header>
+
+        <div class="card control-panel">
+            <div class="input-group">
+                <label>🧪 ชนิดสารเคมี:</label>
+                <select id="chemicalType">
+                    <option value="MB">Methylene Blue (MB)</option>
+                    <option value="RhB">Rhodamine B (RhB)</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label>📸 นำเข้าภาพถ่าย (เลือกได้หลายภาพ):</label>
+                <input type="file" id="cameraInput" accept="image/*" multiple hidden>
+                <button class="btn-primary" onclick="document.getElementById('cameraInput').click()">
+                    + เลือกรูปภาพ / ถ่ายภาพ
+                </button>
+            </div>
+            <button class="btn-danger" onclick="resetData()">↺ ล้างข้อมูล</button>
         </div>
 
-        <div class="camera-section">
-            <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
-            <button class="btn-primary" onclick="document.getElementById('cameraInput').click()">📷 ถ่ายภาพสารละลาย</button>
+        <div class="card chart-container">
+            <h3>📈 แนวโน้มความเข้มข้น</h3>
+            <canvas id="concentrationChart"></canvas>
         </div>
 
-        <canvas id="imageCanvas"></canvas>
-        <div id="resultArea" class="hidden">
-            <h3>ผลการวิเคราะห์</h3>
-            <p>ค่าสีดิบ (Raw): <span id="rawColor">...</span></p>
-            <p>ความเข้มข้น: <span id="concentration">...</span> ppm</p>
+        <div class="card result-list">
+            <h3>📝 รายการผลวิเคราะห์</h3>
+            <div id="resultsTable">
+                </div>
         </div>
+
+        <canvas id="processingCanvas" style="display: none;"></canvas>
     </div>
 
     <script src="script.js"></script>
     <script>
-        // ลงทะเบียน Service Worker สำหรับ PWA
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js');
         }
